@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asintoto</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      background: #2B3E50;
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+	
+    .hexagon {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      background-color: rgba(255, 255, 255, 0.1);
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      opacity: 0.7;
+    }
+	
+    .content {
+	  margin-top: 15vh;
+      position: relative;
+      text-align: center;
+      z-index: 10;
+      max-width: 700px;
+      padding: 3rem;
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+    }
+	
+    h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+    }
+	
+    .description {
+      margin-top: 1rem;
+      line-height: 1.8;
+      color: #f1f1f1;
+    }
+	
+    .btn {
+      display: inline-block;
+      padding: 0.6rem 1.2rem;
+      margin: 0.5rem;
+      border-radius: 0.5rem;
+      background: #0056B3;
+      color: rgb(0, 0, 0);
+      font-weight: bold;
+      text-decoration: none;
+      text-shadow: 0 0 5px #0056B3, 0 0 10px #0056B3;
+      box-shadow: 0 0 5px #0056B3, 0 0 10px #0056B3;
+      transition: transform 0.2s, background 0.2s;
+    }
+	
+    .btn:hover {
+      transform: scale(1.1);
+      background: #0056B3;
+    }
+	
+    .skills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 3rem;
+    }
+	
+    .skill {
+	  padding: 15px 25px;
+	  background: rgba(0, 0, 0, 0.5);
+	  border-radius: 15px;
+      font-size: 1.2rem;
+      color: white;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+      transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.2s;
+	  user-select: none;
+    }
+
+	.skill:hover {
+      background: rgba(0, 0, 0, 0.7);
+	  box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+	  transform: scale(1.1);
+	}
+  </style>
+</head>
+<body>
+
+  <div class="content">
+    <h1>Hi, I'm Asintoto!</h1>
+    <div class="description">
+      <p>I am a Computer Engineering student from Italy with a passion for coding, software development, and AI.</p>
+	  <p>The primary programming language I use is Java</p>
+      <p>Check out my projects on my GitHub Profile.</p>
+    </div>
+	<br>
+    <div class="social">
+      <a href="https://github.com/Asintotoo" class="btn" target="_blank">GitHub</a>
+      <a href="https://discord.com/users/asintoto" class="btn" target="_blank">Discord</a>
+    </div>
+  </div>
+
+  <div class="skills">
+    <div class="skill">Java</div>
+    <div class="skill">C/C++</div>
+    <div class="skill">Python</div>
+    <div class="skill">HTML / CSS</div>
+    <div class="skill">JavaScript</div>
+    <div class="skill">React</div>
+    <div class="skill">Git</div>
+    <div class="skill">SQL</div>
+    <div class="skill">Kotlin</div>
+  </div>
+
+  <script>
+    const hexagonCount = 50;
+    const hexagons = [];
+
+    for (let i = 0; i < hexagonCount; i++) {
+      const hexagon = document.createElement('div');
+      hexagon.className = 'hexagon';
+      hexagon.x = Math.random() * window.innerWidth;
+      hexagon.y = Math.random() * window.innerHeight;
+      hexagon.vx = (Math.random() - 0.5) * 0.3;
+      hexagon.vy = (Math.random() - 0.5) * 0.3;
+      document.body.appendChild(hexagon);
+      hexagons.push(hexagon);
+    }
+
+    function animateHexagons() {
+      hexagons.forEach(hexagon => {
+        hexagon.x += hexagon.vx;
+        hexagon.y += hexagon.vy;
+
+        if (hexagon.x < 0) hexagon.x = window.innerWidth;
+        if (hexagon.x > window.innerWidth) hexagon.x = 0;
+        if (hexagon.y < 0) hexagon.y = window.innerHeight;
+        if (hexagon.y > window.innerHeight) hexagon.y = 0;
+
+        hexagon.style.left = hexagon.x + 'px';
+        hexagon.style.top = hexagon.y + 'px';
+      });
+      requestAnimationFrame(animateHexagons);
+    }
+
+    animateHexagons();
+  </script>
+
+</body>
+</html>
